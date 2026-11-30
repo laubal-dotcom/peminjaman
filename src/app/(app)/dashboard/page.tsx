@@ -2,18 +2,18 @@ import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/db";
 import { redirect } from "next/navigation";
 
-function StatCard({ value, label, icon, color }: { value: React.ReactNode; label: string; icon: string; color: string }) {
+function StatCard({ value, label, icon, tone }: { value: React.ReactNode; label: string; icon: string; tone: string }) {
   return (
     <div className="col-6 col-md-3">
-      <div className={`card stat-card ${color} shadow-sm`}>
-        <div className="card-body">
-          <div className="d-flex justify-content-between align-items-center">
-            <div>
-              <div className="value">{value}</div>
-              <div>{label}</div>
-            </div>
-            <i className={`bi ${icon} icon`}></i>
+      <div className="card stat-card shadow-sm">
+        <div className="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <div className="stat-label">{label}</div>
+            <div className="stat-value">{value}</div>
           </div>
+          <span className={`stat-icon tone-${tone}`}>
+            <i className={`bi ${icon}`}></i>
+          </span>
         </div>
       </div>
     </div>
@@ -36,10 +36,10 @@ export default async function DashboardPage() {
     ]);
     cards = (
       <>
-        <StatCard value={users} label="Total User" icon="bi-people" color="bg-primary" />
-        <StatCard value={alat} label="Total Alat" icon="bi-tools" color="bg-success" />
-        <StatCard value={menunggu} label="Menunggu ACC" icon="bi-hourglass-split" color="bg-warning" />
-        <StatCard value={`${selesai}/${pinjam}`} label="Selesai / Total Pinjam" icon="bi-check2-all" color="bg-info" />
+        <StatCard value={users} label="Total User" icon="bi-people" tone="slate" />
+        <StatCard value={alat} label="Total Alat" icon="bi-tools" tone="green" />
+        <StatCard value={menunggu} label="Menunggu ACC" icon="bi-hourglass-split" tone="brass" />
+        <StatCard value={`${selesai}/${pinjam}`} label="Selesai / Total Pinjam" icon="bi-check2-all" tone="rust" />
       </>
     );
   } else if (session.role === "petugas") {
@@ -51,10 +51,10 @@ export default async function DashboardPage() {
     ]);
     cards = (
       <>
-        <StatCard value={menunggu} label="Pengajuan Masuk" icon="bi-hourglass-split" color="bg-warning" />
-        <StatCard value={proses} label="Proses Kembali" icon="bi-arrow-counterclockwise" color="bg-primary" />
-        <StatCard value={dipinjam} label="Sedang Dipinjam" icon="bi-box-arrow-up-right" color="bg-info" />
-        <StatCard value={pengembalian} label="Total Pengembalian" icon="bi-check2-all" color="bg-success" />
+        <StatCard value={menunggu} label="Pengajuan Masuk" icon="bi-hourglass-split" tone="brass" />
+        <StatCard value={proses} label="Proses Kembali" icon="bi-arrow-counterclockwise" tone="slate" />
+        <StatCard value={dipinjam} label="Sedang Dipinjam" icon="bi-box-arrow-up-right" tone="green" />
+        <StatCard value={pengembalian} label="Total Pengembalian" icon="bi-check2-all" tone="rust" />
       </>
     );
   } else {
@@ -67,10 +67,10 @@ export default async function DashboardPage() {
     ]);
     cards = (
       <>
-        <StatCard value={menunggu} label="Menunggu ACC" icon="bi-hourglass-split" color="bg-warning" />
-        <StatCard value={aktif} label="Sedang Dipinjam" icon="bi-box-arrow-up-right" color="bg-info" />
-        <StatCard value={selesai} label="Selesai" icon="bi-check2-all" color="bg-success" />
-        <StatCard value={alat} label="Alat Tersedia" icon="bi-tools" color="bg-primary" />
+        <StatCard value={menunggu} label="Menunggu ACC" icon="bi-hourglass-split" tone="brass" />
+        <StatCard value={aktif} label="Sedang Dipinjam" icon="bi-box-arrow-up-right" tone="slate" />
+        <StatCard value={selesai} label="Selesai" icon="bi-check2-all" tone="green" />
+        <StatCard value={alat} label="Alat Tersedia" icon="bi-tools" tone="rust" />
       </>
     );
   }
